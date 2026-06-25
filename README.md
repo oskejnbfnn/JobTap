@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🤖 JobTap · AI 求职智能体
+# 🤖 JobTap · BOSS直聘辅助求职智能体
 
-**基于 LLM 的智能求职助手：AI 岗位匹配 + ai定制/自定义打招呼内容 + 自动投递**
+**AI 岗位匹配 + ai定制/自定义打招呼内容 + 自动投递**
 
 让求职不再重复劳动 —— AI 帮你筛岗位、写招呼语，你只管审核，剩下的交给它。
 
@@ -21,7 +21,7 @@
 
 在 BOSS 直聘海投时，你是否厌倦了：一个个点岗位、复制粘贴千篇一律的招呼语、投到一堆根本不匹配的岗位？
 
-**JobTap · AI 求职智能体** 帮你把这套重复劳动自动化：
+**JobTap · BOSS直聘辅助求职智能体** 帮你把这套重复劳动自动化：
 
 > 设定关键词 → 自动收集岗位 → **AI 按你的简历智能筛选**（可选）→ 你勾选确认 → 自动**逐个**建立联系、发送简历图片和**为每个岗位量身定制的招呼语**。
 
@@ -32,7 +32,7 @@
 ### 核心能力
 - 🔍 **自动搜索收集**：按关键词、城市、求职类型、公司规模自动抓取岗位，数量自定义
 - 🤖 **AI 智能筛选**（可选）：DeepSeek 结合你的简历，自动剔除不匹配/超纲岗位，只投够得着的
-- ✍️ **千岗千面招呼语**：每个岗位单独生成「熟悉 XXX、做过 XXX」格式招呼语，精准对口
+- ✍️ **ai定制招呼语**：每个岗位单独生成「熟悉 XXX、做过 XXX」格式招呼语，精准对口
 - 📎 **自动发送简历**：先发简历图片，再发招呼语，一个岗位完整闭环再投下一个
 
 ### 配置灵活
@@ -51,33 +51,17 @@
 
 ### 技术细节
 - 🔤 **字体反爬破解**：BOSS 直聘用 kanzhun-mix 自定义字体让薪资显示为 PUA 乱码 —— 用 Canvas 显式加载字体后渲染成 PNG data URL，在侧边栏以图片正常显示
-- 💾 **配置持久化**：所有配置（含图片）自动存入 `chrome.storage.local`，刷新不丢
-- 🔄 **SW 回收兼容**：投递阶段把 jobs/screened/greetings 持久化，Service Worker 被浏览器回收后能从存储读回继续
+- 💾 **配置持久化**：所有配置（含图片）自动保存，刷新不丢
+
 
 ## 📸 效果预览
 
-> <img width="1025" height="222" alt="image" src="https://github.com/user-attachments/assets/cb1f9d4e-99b2-4bca-ad85-2201c9d306fa" />
-<img width="1917" height="932" alt="屏幕截图 2026-06-18 132323" src="https://github.com/user-attachments/assets/07e24cb6-a31c-4cce-bf76-eb37f20f4965" />
-<img width="1917" height="932" alt="屏幕截图 2026-06-18 132323" src="https://github.com/user-attachments/assets/ce34f0d1-344c-4afb-81d9-4e89984d8be3" />
-<img width="1918" height="971" alt="屏幕截图 2026-06-18 132634" src="https://github.com/user-attachments/assets/0ddceb7e-85ee-44ee-adca-c14cff29cf14" />
-<img width="1918" height="972" alt="屏幕截图 2026-06-18 132652" src="https://github.com/user-attachments/assets/84f94b35-1afb-4354-9899-aa2a8752f8c5" />
+> <img src="JobTap\icons\1.png" alt="image：JobTap\icons\1.png" style="max-width:100%;height:auto;max-height:90vh;object-fit:contain;">
+<img src="JobTap\icons\2.png" alt="image：JobTap\icons\2.png" style="max-width:100%;height:auto;max-height:90vh;object-fit:contain;">>
+<img src="JobTap\icons\3.png" alt="image：JobTap\icons\3.png" style="max-width:100%;height:auto;max-height:90vh;object-fit:contain;">
+<img src="JobTap\icons\4.png" alt="image：JobTap\icons\4.png" style="max-width:100%;height:auto;max-height:90vh;object-fit:contain;">
+<img src="JobTap\icons\5.png" alt="image：JobTap\icons\5.png" style="max-width:100%;height:auto;max-height:90vh;object-fit:contain;">
 
-> 投递流程图（详见 [`docs/投递流程图.html`](./docs/投递流程图.html)）
-
-```
-配置 → 校验二选一 → 搜索页 → 收集岗位 → 是否填简历文字？
-                                                  ├─ 否：跳过 AI 筛选，全部保留
-                                                  └─ 是：AI 筛选（match/reason）
-                                                          ↓
-              审核确认（实时勾选计数 + 全选 + 停止投递）
-                                                          ↓
-              对每个选中岗位逐个闭环：
-              读取 JD → 有自定义招呼语？
-                          ├─ 是：用自定义
-                          └─ 否：AI 生成专属招呼语（JD + 简历）
-                                   ↓
-              立即沟通 → 聊天页 → 先发图片 → 再发招呼语 → 记录 → 下一个
-```
 
 ## 🚀 快速开始
 
@@ -90,7 +74,7 @@ git clone https://github.com/huluobo2237-pixel/JobTap.git
 ### 2. 加载扩展（Edge / Chrome 通用）
 1. 打开 `edge://extensions`（Chrome 为 `chrome://extensions`）
 2. 打开右上角 **开发者模式**
-3. 点 **加载解压缩的扩展**，选择项目文件夹
+3. 点 **加载解压缩的扩展**，选择项目文件夹 **（注意：项目文件夹是指，打开可以看到src，docs，icons等的文件夹）**
 4. 点击扩展图标，打开侧边栏
 
 ### 3. 配置
@@ -102,7 +86,7 @@ git clone https://github.com/huluobo2237-pixel/JobTap.git
 | AI 定制打招呼内容 | 二选一 | 填写后用于 AI 筛选 + 生成专属招呼语 |
 | 自定义打招呼内容 | 二选一 | 填写后所有岗位统一使用，不再调 AI 生成 |
 | 岗位关键词 | ✅ 必填 | 如「数据分析 / AI 应用」 |
-| 城市 | 可选 | 如「沈阳 / 北京」，未识别自动按全国 |
+| 城市 | 可选 | 如「北京/上海」，未识别自动按全国 |
 | 收集数量 | 默认 20 | 每次抓取的岗位数，1–200 |
 | 求职类型 | 默认不限 | 不限 / 全职 / 实习 / 兼职 |
 | 公司规模 | 可选多选 | 0-20 人 ~ 10000 人以上，多选 |
@@ -112,7 +96,6 @@ git clone https://github.com/huluobo2237-pixel/JobTap.git
 
 ## 🔄 工作流程
 
-详细流程见 [`docs/投递流程图.html`](./docs/投递流程图.html)。
 
 ```
 ┌──────────┐   ┌──────────────┐   ┌──────────────┐   ┌────────────────────────┐
@@ -167,10 +150,12 @@ JobTap/
 - 请合理设置投递数量与频率，尊重 HR、珍惜每一次沟通机会。
 - 作者不对使用本工具产生的任何后果负责。
 
-## 🤝 贡献
+## 🤝 鸣谢
 
-欢迎 Issue 和 PR！如果这个项目帮到了你，点个 ⭐ Star 是对我最大的鼓励。
-
+本项目参考了以下几个项目。
+https://github.com/huluobo2237-pixel/JobCopilot
+https://github.com/Ocyss/boss-helper
+https://github.com/yongjiu8/boss_push
 ## 📄 License
 
 [MIT](./LICENSE) © 2026

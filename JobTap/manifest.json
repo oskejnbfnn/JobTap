@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "JobTap · AI求职智能体",
+  "name": "JobTap · BOSS直聘辅助求职智能体",
   "version": "1.0.0",
   "description": "基于 LLM 的智能求职助手：AI 岗位匹配 + ai定制/自定义招呼语 + 自动投递",
   "icons": { "16": "icons/jobsearch.png", "48": "icons/jobsearch.png", "128": "icons/jobsearch.png" },
