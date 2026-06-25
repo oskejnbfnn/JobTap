@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>JobTap · AI 求职智能体</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-logo">JC</span>
+      <div class="brand-text">
+        <h1>JobTap</h1>
+        <!-- 这里可以改为根据不同招聘网站显示不同的名称，比如：BOSS直聘、智联招聘等，如果不是求职网站
+        则默认显示 "JobTap" -->
+        <p>BOSS直聘</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ① 配置 -->
+  <section class="card">
+    <div class="card-h" data-toggle="cfgBody">
+      <span class="card-title"><span class="step-no">1</span>配置</span>
+      <span class="chev">▾</span>
+    </div>
+    <div class="card-b" id="cfgBody">
+
+      <label>DeepSeek API Key</label>
+      <input type="password" id="dsKey" placeholder="sk- 开头">
+      <div class="field-hint"><a href="https://platform.deepseek.com/api_keys" target="_blank">→ 获取 API KEY</a></div>
+
+      <div class="divider"></div>
+
+      <label>简历图片（投递时发给HR）</label>
+      <input type="file" id="resumeImg" accept="image/*">
+      <div id="imgPrev"></div>
+
+      <label>AI定制打招呼内容（选填，用于AI筛选 + 生成招呼语，推荐使用）</label>
+      <textarea id="resumeText" rows="5" placeholder="粘贴你简历中的：技能、项目经历、教育背景、实习经历等，越详细招呼语越精准"></textarea>
+
+      <label>自定义打招呼内容（选填，填写后所有岗位统一使用，不再调用AI生成）</label>
+      <textarea id="customGreeting" rows="3" placeholder="自己编辑好的招呼语，填写后优先使用。与「AI定制打招呼内容」至少填一个"></textarea>
+
+      <label>岗位关键词</label>
+      <input type="text" id="keyword" placeholder="如：数据分析 / AI应用">
+
+      <div class="row">
+        <div class="col">
+          <label>城市</label>
+          <input type="text" id="city" placeholder="如：沈阳 / 北京">
+        </div>
+        <div class="col col-narrow">
+          <label>收集数量</label>
+          <input type="number" id="count" value="20" min="1" max="200">
+        </div>
+      </div>
+
+      <label>求职类型</label>
+      <div class="check-group">
+        <label class="check-item"><input type="radio" name="jobType" value="any" checked> 不限</label>
+        <label class="check-item"><input type="radio" name="jobType" value="1901"> 全职</label>
+        <label class="check-item"><input type="radio" name="jobType" value="1902"> 实习</label>
+        <label class="check-item"><input type="radio" name="jobType" value="1903"> 兼职</label>
+      </div>
+
+      <label>公司规模</label>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" name="companyScale" value="301"> 0-20人</label>
+        <label class="check-item"><input type="checkbox" name="companyScale" value="302"> 20-99人</label>
+        <label class="check-item"><input type="checkbox" name="companyScale" value="303"> 100-499人</label>
+        <label class="check-item"><input type="checkbox" name="companyScale" value="304"> 500-999人</label>
+        <label class="check-item"><input type="checkbox" name="companyScale" value="305"> 1000-9999人</label>
+        <label class="check-item"><input type="checkbox" name="companyScale" value="306"> 10000人以上</label>
+      </div>
+
+      <button class="btn-primary" id="saveCfg">保存配置</button>
+      <span id="saved" class="ok-msg" style="display:none">✓ 已保存</span>
+    </div>
+  </section>
+
+  <!-- ② 运行 -->
+  <section class="card">
+    <div class="card-h"><span class="card-title"><span class="step-no">2</span>运行</span></div>
+    <div class="card-b">
+      <button class="btn-go" id="btnCollect">开始收集 + AI筛选</button>
+      <div class="status-row">
+        <span id="phaseText">未开始</span>
+        <span id="progText"></span>
+      </div>
+      <div class="ctrl">
+        <button id="btnPause" disabled>暂停</button>
+        <button id="btnStop" disabled>停止</button>
+        <button id="btnReset">重置</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 审核确认 -->
+  <section class="card" id="reviewCard" style="display:none">
+    <div class="card-h">
+      <span class="card-title"><span class="step-no">3</span>审核确认</span>
+      <span id="reviewCount"></span>
+    </div>
+    <div class="card-b">
+      <div class="review-tools">
+        <label class="mini"><input type="checkbox" id="selAll" checked> 全选匹配 <span id="checkedCount" class="checked-count">(0/0)</span></label>
+        <div class="review-actions">
+          <button class="btn-go" id="btnDeliver">投递选中</button>
+          <button class="btn-danger" id="btnStopDeliver" disabled title="立即停止，不再投递剩余岗位">停止投递</button>
+        </div>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- 日志 -->
+  <section class="card">
+    <div class="card-h"><span class="card-title">日志</span><button class="mini-btn" id="clearLog">清空</button></div>
+    <div class="log" id="log"></div>
+  </section>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

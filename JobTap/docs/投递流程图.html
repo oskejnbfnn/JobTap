@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>JobTap · AI 求职智能体流程图</title><style>body{margin:0;padding:16px;background:#f5f7fa;display:flex;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}</style></head><body><svg viewBox="0 0 880 1300" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>JobTap · AI 求职智能体流程图</title>
+  <desc>从配置参数、搜索收集岗位、AI 筛选（可选）、用户审核确认，到逐个生成招呼语并先发简历图片后发招呼语的完整自动投递流程。</desc>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9aa4b2"/>
+    </marker>
+    <marker id="arr-skip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#868e96"/>
+    </marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f9e44"/>
+    </marker>
+  </defs>
+
+  <!-- 标题 -->
+  <text x="40" y="36" font-size="20" font-weight="700" fill="#1f2330">JobTap · AI 求职智能体流程</text>
+
+  <!-- 图例 -->
+  <g font-size="12.5" fill="#57606a">
+    <circle cx="510" cy="30" r="6" fill="#e8830c"/>
+    <text x="522" y="34">需要你操作</text>
+    <circle cx="620" cy="30" r="6" fill="#2f9e44"/>
+    <text x="632" y="34">投递·成功</text>
+    <circle cx="730" cy="30" r="6" fill="#868e96"/>
+    <text x="742" y="34">跳过/失败</text>
+    <circle cx="820" cy="30" r="6" fill="#4f7cff"/>
+    <text x="832" y="34">分支</text>
+  </g>
+
+  <!-- 主流程连接线 -->
+  <g stroke="#9aa4b2" stroke-width="2" marker-end="url(#arr)" fill="none">
+    <line x1="300" y1="106" x2="300" y2="136"/>
+    <line x1="300" y1="196" x2="300" y2="226"/>
+    <line x1="300" y1="286" x2="300" y2="316"/>
+    <line x1="300" y1="376" x2="300" y2="406"/>
+    <line x1="300" y1="466" x2="300" y2="496"/>
+    <line x1="300" y1="668" x2="300" y2="698"/>
+    <line x1="300" y1="936" x2="300" y2="966"/>
+    <line x1="300" y1="1086" x2="300" y2="1116"/>
+    <line x1="300" y1="1186" x2="300" y2="1216"/>
+  </g>
+
+  <!-- ① 配置 -->
+  <g>
+    <rect x="150" y="50" width="300" height="56" rx="10" fill="#fff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="168" y="74" font-size="15" font-weight="700" fill="#1f2330">① 配置参数</text>
+    <text x="168" y="94" font-size="12" fill="#57606a">DeepSeek Key · 简历图片 · 简历文字(选填) · 自定义招呼语(选填)</text>
+    <text x="168" y="100" font-size="12" fill="#57606a">关键词 · 城市 · 数量 · 求职类型 · 公司规模</text>
+  </g>
+
+  <!-- ② 校验二选一 -->
+  <g>
+    <rect x="150" y="136" width="300" height="60" rx="10" fill="#fff" stroke="#4f7cff" stroke-width="1.8"/>
+    <text x="168" y="160" font-size="15" font-weight="700" fill="#3a63e0">② 校验：简历文字 / 自定义招呼语 二选一</text>
+    <text x="168" y="180" font-size="12" fill="#57606a">API Key · 关键词 必填；招呼语二选一</text>
+  </g>
+
+  <!-- ③ 打开搜索页 -->
+  <g>
+    <rect x="150" y="226" width="300" height="60" rx="10" fill="#fff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="168" y="250" font-size="15" font-weight="700" fill="#1f2330">③ 打开 BOSS 搜索页</text>
+    <text x="168" y="270" font-size="12" fill="#57606a">带 jobType / scaleCodes 参数跳转 zhipin.com</text>
+  </g>
+
+  <!-- ④ 收集岗位 -->
+  <g>
+    <rect x="150" y="316" width="300" height="60" rx="10" fill="#fff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="168" y="340" font-size="15" font-weight="700" fill="#1f2330">④ 收集岗位卡片</text>
+    <text x="168" y="360" font-size="12" fill="#57606a">滚动抓取 · Canvas 渲染 kanzhun 字体薪资为 PNG</text>
+  </g>
+
+  <!-- ⑤ 分支：是否填写简历文字 -->
+  <g>
+    <polygon points="300,406 460,466 300,526 140,466" fill="#fff" stroke="#4f7cff" stroke-width="1.8"/>
+    <text x="300" y="462" font-size="13" font-weight="700" fill="#3a63e0" text-anchor="middle">填写了</text>
+    <text x="300" y="480" font-size="13" font-weight="700" fill="#3a63e0" text-anchor="middle">简历文字？</text>
+  </g>
+  <line x1="140" y1="466" x2="60" y2="466" stroke="#9aa4b2" stroke-width="2"/>
+  <line x1="60" y1="466" x2="60" y2="660" stroke="#9aa4b2" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="50" y="560" font-size="12" fill="#57606a" text-anchor="end">否 ↘</text>
+  <text x="312" y="548" font-size="12" fill="#2f9e44">是 ↓</text>
+
+  <!-- 左分支：跳过 AI 筛选 -->
+  <g>
+    <rect x="20" y="620" width="240" height="60" rx="10" fill="#fdf0e1" stroke="#e8830c" stroke-width="1.8"/>
+    <text x="38" y="644" font-size="14" font-weight="700" fill="#9a5a00">⑤a 跳过 AI 筛选</text>
+    <text x="38" y="664" font-size="11.5" fill="#9a5a00">全部保留待人工审核</text>
+  </g>
+
+  <!-- 右分支：AI 筛选 -->
+  <g>
+    <rect x="300" y="698" width="300" height="60" rx="10" fill="#fff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="318" y="722" font-size="15" font-weight="700" fill="#1f2330">⑤b AI 批量筛选（并发3）</text>
+    <text x="318" y="742" font-size="12" fill="#57606a">DeepSeek × 简历 × 岗位 → match + reason</text>
+  </g>
+
+  <!-- 跳过分流 -->
+  <line x1="460" y1="758" x2="700" y2="758" stroke="#868e96" stroke-width="2" marker-end="url(#arr-skip)" fill="none"/>
+  <text x="480" y="750" font-size="12" fill="#868e96">不匹配</text>
+  <g>
+    <rect x="700" y="728" width="170" height="60" rx="10" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+    <text x="718" y="752" font-size="13.5" font-weight="700" fill="#495057">跳过</text>
+    <text x="718" y="772" font-size="11" fill="#868e96">超纲 · 无关 · 高级岗</text>
+  </g>
+  <text x="312" y="780" font-size="12" fill="#2f9e44">匹配 ↓</text>
+
+  <!-- ⑥ 审核确认（合并两条分支） -->
+  <g>
+    <line x1="140" y1="680" x2="140" y2="900" stroke="#9aa4b2" stroke-width="2"/>
+    <line x1="140" y1="900" x2="150" y2="900" stroke="#9aa4b2" stroke-width="2" marker-end="url(#arr)"/>
+  </g>
+  <g>
+    <rect x="150" y="870" width="450" height="66" rx="10" fill="#fdf0e1" stroke="#e8830c" stroke-width="2"/>
+    <text x="168" y="896" font-size="15" font-weight="700" fill="#9a5a00">⑥ 审核确认（你来定）</text>
+    <text x="168" y="916" font-size="12" fill="#9a5a00">列出匹配岗位 · 实时勾选计数 (已选/总数) · 全选 · 停止投递</text>
+  </g>
+
+  <!-- ⑦ 投递循环框 -->
+  <rect x="130" y="970" width="430" height="200" rx="14" fill="none" stroke="#d0d7de" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <text x="190" y="990" font-size="12.5" font-weight="600" fill="#57606a">每个选中岗位循环 · 随机延迟 2.5–4.5s 防风控</text>
+
+  <!-- ⑦a 招呼语分支 -->
+  <g>
+    <polygon points="345,1000 465,1040 345,1080 225,1040" fill="#fff" stroke="#4f7cff" stroke-width="1.8"/>
+    <text x="345" y="1038" font-size="11.5" font-weight="700" fill="#3a63e0" text-anchor="middle">有自定义</text>
+    <text x="345" y="1054" font-size="11.5" font-weight="700" fill="#3a63e0" text-anchor="middle">招呼语？</text>
+  </g>
+  <line x1="225" y1="1040" x2="160" y2="1040" stroke="#9aa4b2" stroke-width="2"/>
+  <line x1="160" y1="1040" x2="160" y2="1116" stroke="#9aa4b2" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="200" y="1030" font-size="11.5" fill="#57606a">否 ↓</text>
+  <g>
+    <rect x="20" y="1086" width="280" height="60" rx="10" fill="#fff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="38" y="1110" font-size="13.5" font-weight="700" fill="#1f2330">⑦a AI 生成专属招呼语</text>
+    <text x="38" y="1130" font-size="11.5" fill="#57606a">[完整JD + 简历] 调 DeepSeek</text>
+  </g>
+
+  <line x1="465" y1="1040" x2="540" y2="1040" stroke="#9aa4b2" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="475" y="1030" font-size="11.5" fill="#57606a">是 →</text>
+  <g>
+    <rect x="540" y="1010" width="200" height="60" rx="10" fill="#fff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="558" y="1034" font-size="13.5" font-weight="700" fill="#1f2330">⑦b 用自定义招呼语</text>
+    <text x="558" y="1054" font-size="11.5" fill="#57606a">所有岗位统一文案</text>
+  </g>
+
+  <!-- ⑧ 发送 -->
+  <g>
+    <rect x="150" y="1116" width="450" height="70" rx="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="1.8"/>
+    <text x="168" y="1142" font-size="15" font-weight="700" fill="#2b8a3e">⑧ 发送（先图片 → 再招呼语）</text>
+    <text x="168" y="1162" font-size="12" fill="#2b8a3e">点立即沟通 → 继续沟通 → 聊天页 → 注入 content-chat.js → 发图 + 发文本</text>
+    <text x="168" y="1178" font-size="11.5" fill="#2b8a3e">回车键主发 / 发送按钮兜底 · 校验输入框清空或新气泡 = 成功</text>
+  </g>
+
+  <!-- ⑨ 完成 -->
+  <g>
+    <rect x="150" y="1216" width="450" height="60" rx="10" fill="#fff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="168" y="1240" font-size="15" font-weight="700" fill="#1f2330">⑨ 完成 · 统计</text>
+    <text x="168" y="1260" font-size="12" fill="#57606a">成功 X · 失败 Y · 已投去重 · 日志汇总</text>
+  </g>
+
+  <!-- 循环箭头 -->
+  <path d="M620 1150 L820 1150 L820 1000 L465 1000" stroke="#e8830c" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arr)"/>
+  <text x="830" y="1075" font-size="11.5" fill="#9a5a00" transform="rotate(-90 830 1075)">下一个岗位</text>
+
+  <!-- 侧边控制栏 -->
+  <g>
+    <rect x="610" y="50" width="250" height="200" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="628" y="76" font-size="13.5" font-weight="700" fill="#1f2330">全程侧边栏控制</text>
+    <text x="628" y="102" font-size="12" fill="#57606a">· 实时进度日志（彩色控制台）</text>
+    <text x="628" y="124" font-size="12" fill="#57606a">· 阶段徽章：收集/筛选/审核/投递</text>
+    <text x="628" y="146" font-size="12" fill="#57606a">· 暂停 / 继续 / 停止</text>
+    <text x="628" y="168" font-size="12" fill="#57606a">· 停止投递（弹确认 → 立即停）</text>
+    <text x="628" y="190" font-size="12" fill="#57606a">· 重置（清去重记录）</text>
+    <text x="628" y="212" font-size="12" fill="#57606a">· → 获取 API KEY 跳转链接</text>
+    <text x="628" y="234" font-size="12" fill="#57606a">· 配置自动持久化（chrome.storage）</text>
+  </g>
+
+  <!-- 技术栈侧注 -->
+  <g>
+    <rect x="610" y="280" width="250" height="170" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="628" y="306" font-size="13.5" font-weight="700" fill="#1f2330">技术架构</text>
+    <text x="628" y="332" font-size="12" fill="#57606a">· Manifest V3 · 原生 JS</text>
+    <text x="628" y="354" font-size="12" fill="#57606a">· Service Worker 编排全流程</text>
+    <text x="628" y="376" font-size="12" fill="#57606a">· Content Scripts 操作页面</text>
+    <text x="628" y="398" font-size="12" fill="#57606a">· Side Panel 交互界面</text>
+    <text x="628" y="420" font-size="12" fill="#57606a">· DeepSeek（deepseek-chat）</text>
+    <text x="628" y="442" font-size="12" fill="#57606a">· Canvas 渲染字体反爬薪资</text>
+  </g>
+</svg></body></html>
