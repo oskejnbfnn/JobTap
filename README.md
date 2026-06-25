@@ -67,7 +67,7 @@
 
 ### 1. 下载
 ```bash
-git clone https://github.com/huluobo2237-pixel/JobTap.git
+git clone https://github.com/oskejnbfnn/JobTap.git
 ```
 或直接 `Code → Download ZIP` 解压。
 
